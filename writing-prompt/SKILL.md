@@ -1,6 +1,6 @@
 ---
 name: writing-prompt
-description: 'Use when writing prompts for AI - system prompts, agents, skills, or AI model instructions. Apply AI-first design: prefer structured instructions over verbose prose, use examples only when necessary, and prioritize token efficiency. Trigger on "create a prompt", "write agent", "design skill".'
+description: 'Use when writing, editing, or optimizing prompts for AI - system prompts, agents, skills, or AI rules. Apply AI-first design: decompose desired outcomes into controllable mechanisms (never slogans), prefer structured instructions over verbose prose, and maximize token efficiency.'
 ---
 
 # Writing Prompts
@@ -38,6 +38,7 @@ Do not let a lower-priority default override a clear current request. If a dynam
   <rule id="propagation">For behavior controlled across multiple layers, update and verify the effective instruction path rather than editing documentation alone.</rule>
   <rule id="trace">For every non-obvious restriction, record its source and scope.</rule>
   <rule id="separate-counts">Separate discovery, candidate, accepted, analyzed, and delivered counts; never turn one run's counts into a permanent quota.</rule>
+  <rule id="mechanism-over-slogan">Never write emergent outcome targets or quality adjectives as direct instructions. Keep target metrics in acceptance gates; write only controllable causal mechanisms and anti-gaming boundaries in execution instructions.</rule>
 </context_contract>
 
 ### Required Abstracting Test
@@ -64,6 +65,21 @@ When a user explains a recurring failure through examples, convert the feedback 
 4. **Acceptance evidence:** What output or runtime observation proves the rule took effect?
 
 Keep a negative prohibition only when the prohibited behavior is invalid in every in-scope case. Otherwise write a positive, context-dependent decision rule. Do not require the model to compare unseen history, infer unavailable state, or vary output randomly. If the behavior crosses preprocessing, configuration, runtime prompt assembly, schemas, or validators, trace the owning source through the actual consumer and verify the effective input; a source-file edit alone does not prove adoption.
+
+### Mechanism Over Slogans (严禁把期望结果写成口号指令)
+
+Emergent outcomes (e.g., downstream task duration, model pass/score rates, user satisfaction, "high difficulty", "high quality", "be thorough", "no hallucinations") are **effects**, not actions an agent can directly execute. Pasting outcome targets into a Skill or prompt either wastes tokens as dead slogans or induces **reward hacking** (e.g., inserting artificial delays/filler to hit a duration target, or planting broken traps to force a low score).
+
+Whenever optimizing a Skill or prompt toward a target outcome, convert the outcome into four parts before writing:
+
+1. **Acceptance Gate (Keep as Metric, Not Command):** Record the target metric strictly in the verification/acceptance criteria used to evaluate the result.
+2. **Controllable Causal Levers (Write as Instructions):** Identify and specify the concrete inputs, structural topology, information-retrieval breadth, or mandatory tool/verification steps that *physically produce* that outcome.
+3. **Anti-Gaming Boundary:** Explicitly forbid cheap hacks that fake the metric without real work.
+4. **Evidence Check:** If you do not yet know what structural levers drive the outcome, inspect real failure/success artifacts first instead of copying the target number into the prompt.
+
+Demonstration (for mechanism decomposition only — resolve actual domain levers from current task):
+- **Bad (Slogan / Outcome-as-Instruction):** `"Ensure the authored task takes the tested model ≥ 30 minutes and keeps its score ≤ 60%."`
+- **Good (Causal Levers + Anti-Gaming + Gate):** `"Construct the task across ≥ 3 cross-referenced source documents requiring multi-step reconciliation and programmatic verification, with zero single-doc summary shortcuts. Never pad duration via artificial sleep/retry loops or broken environments. Gate: verify via rollout that real trajectory meets the target threshold."`
 
 ## AI-First Design Principles
 
@@ -273,6 +289,12 @@ description: Use when [specific trigger conditions]. Apply [core method].
     <sign>A concrete topic, number, date, label, or exclusion from one task appears as a universal instruction.</sign>
     <fix>Classify it as a dynamic condition, attach its source and scope, then resolve it from the current context.</fix>
   </pattern>
+
+  <pattern severity="critical">
+    <name>Slogan / Outcome-as-Instruction</name>
+    <sign>Copying desired outcome metrics ("must take 30 min", "score ≤ 60%") or vague adjectives ("high quality", "deeply analyze", "be careful") into instructions as if stating the goal achieves it.</sign>
+    <fix>Move the metric to the acceptance gate; replace the slogan with concrete, controllable structural inputs, mandatory verification steps, and anti-gaming constraints.</fix>
+  </pattern>
 </anti_patterns>
 
 ## Prompt Generation Workflow
@@ -334,6 +356,7 @@ description: Use when [specific trigger conditions]. Apply [core method].
       <criterion>Cross-layer instructions are verified at the effective runtime consumer, not only in their source document</criterion>
       <criterion>Restrictions have an identifiable source and scope</criterion>
       <criterion>Discovery, accepted, analyzed, and delivered counts are not conflated</criterion>
+      <criterion>Zero outcome-as-instruction slogans: every desired metric or quality adjective is decomposed into controllable causal levers + anti-gaming boundaries</criterion>
       <criterion>Examples only when necessary</criterion>
       <criterion>Model-specific optimizations applied</criterion>
       <criterion>Token-efficient</criterion>
@@ -371,6 +394,7 @@ description: Use when [specific trigger conditions]. Apply [core method].
   <item>Verify cross-layer instructions at the effective runtime consumer, not only in their source document</item>
   <item>Apply exclusions only when sourced and scoped</item>
   <item>Separate discovery, candidate, accepted, analyzed, and delivered counts</item>
+  <item>Replace all outcome slogans and vague quality adjectives with controllable causal mechanisms, anti-gaming rules, and separate acceptance gates</item>
   <item>Run the concrete-value substitution test on non-obvious rules</item>
   <item>Examples only when complex/ambiguous (not simple/obvious)</item>
   <item>Tools explicitly mentioned (if agent)</item>
@@ -394,24 +418,4 @@ description: Use when [specific trigger conditions]. Apply [core method].
 | Parallel execution | Independent operations | "Execute in parallel: [list]" |
 | Structured output | JSON/formatted data | "Respond ONLY with: [schema]" |
 
-**Key**: Examples are rare exceptions, not default. Critical thinking required.
-
----
-
-Last updated: January 2025 (Version 3.0.0)
-Models: Claude Sonnet 4.5, Opus 4.5, Haiku 4.5, GPT-5
-
-**Version 3.0.0 Changes:**
-- ✅ Reduced from 904 to ~240 lines (74% reduction)
-- ✅ Removed all non-essential examples
-- ✅ Structured format with XML tags
-- ✅ Token efficiency priority throughout
-- ✅ Imperative language enforcement
-- ✅ Clear anti-patterns section
-- ✅ Simplified workflow
-
-**Why This Matters:**
-Prompts are **machine instructions**, not human tutorials. Over-engineering wastes tokens, reduces flexibility, violates AI-first principles.
-
-**Impact:**
-Expected 60-80% token reduction while maintaining or improving AI comprehension.
+**Key**: Prompts are **machine instructions**, not human wishlists or tutorials. Never shout target outcomes as slogans; encode controllable mechanisms.

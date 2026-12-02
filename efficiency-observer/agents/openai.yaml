@@ -1,0 +1,4 @@
+interface:
+  display_name: "效率观察者"
+  short_description: "开工前声明耗时与并发预算，按真实墙钟定位空等、返工并验证提效"
+  default_prompt: "用 $efficiency-observer 核对本轮关键路径和可用槽位，找出可避免的耗时，并保住交付质量。"

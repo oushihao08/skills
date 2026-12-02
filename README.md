@@ -11,6 +11,7 @@
 ## Skill 目录
 
 - [agent-learn](agent-learn/SKILL.md)
+- [agy-codex-bridge](agy-codex-bridge/SKILL.md)
 - [ai-creative-subagent-framework](ai-creative-subagent-framework/SKILL.md)
 - [ai-news](ai-news/SKILL.md)
 - [anysearch](anysearch/SKILL.md)
@@ -25,6 +26,7 @@
 - [jianying-editor](jianying-editor/SKILL.md)
 - [llm-wiki](llm-wiki/SKILL.md)
 - [lvgou-layout-style](lvgou-layout-style/SKILL.md)
+- [multi-agent](multi-agent/SKILL.md)
 - [narrative-core](narrative-core/SKILL.md)
 - [nuxt](nuxt/SKILL.md)
 - [opencli-adapter-author](opencli-adapter-author/SKILL.md)
