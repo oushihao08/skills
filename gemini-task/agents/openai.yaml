@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gemini Task 本地协作"
+  short_description: "通过 Ego 将选定的项目文件和本地 Skill 交给 Gemini 并取回结果"
+  default_prompt: "用 $gemini-task 让 Gemini 协助当前项目，按需提供已授权文件和指定的本地 Skill，并复核结果。"

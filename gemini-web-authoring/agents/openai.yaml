@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gemini 网页指定出题 Skill"
+  short_description: "按项目、垂类或版本选定一套出题 Skill，按需打包、导入或出题"
+  default_prompt: "用 $gemini-web-authoring 定位我指定的项目出题 Skill，只执行我要求的阶段。"
